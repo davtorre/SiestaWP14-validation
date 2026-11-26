@@ -9,3 +9,4 @@ get_ground_truth/spa/downloads/
 ground_truth/spain/census/
 ground_truth/spain/mobility/
 ground_truth/spain/geography/
+*.ipynb
