@@ -3,6 +3,20 @@
 Compares a SIESTA synthetic population (Italy, France or Spain) with its country's ground truth
 and produces the validation figures and statistics.
 
+## Installation
+
+Python ≥ 3.10. From the repository folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`validate.sh` activates this `.venv/` by itself, so later runs need no `source`.
+
+## Usage
+
 ```bash
 bash validate.sh COUNTRY SYNTHPOP_DIR [--output-dir DIR] [--subset CODES] [--figures-only]
 ```
@@ -15,8 +29,8 @@ bash validate.sh COUNTRY SYNTHPOP_DIR [--output-dir DIR] [--subset CODES] [--fig
   because the ground truth covers the whole country).
 - `--figures-only`: redraw the figures from an existing `OUTPUT_DIR/datasets`.
 
-Python ≥ 3.10 with the packages in `requirements.txt`. `validate.sh` activates `.venv/` next to it
-if there is one, else uses `python3` from `PATH`. The figures use Liberation Sans, bundled in
+Without `.venv/`, `validate.sh` uses `python3` from `PATH`, which then needs the packages in
+`requirements.txt`. The figures use Liberation Sans, bundled in
 `code/validation_lib/fonts/` (SIL Open Font License 1.1). `pdfunite` (poppler), if installed,
 merges the figures into one PDF.
 
