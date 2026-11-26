@@ -58,6 +58,11 @@ fi
 if [[ ! -d "$ROOT/ground_truth/$COUNTRY" ]]; then
     echo "Ground truth not found: $ROOT/ground_truth/$COUNTRY" >&2; exit 1
 fi
+if [[ "$COUNTRY" == spain && ! -f "$ROOT/ground_truth/spain/census/spa_age_pyramid_real.csv" ]]; then
+    echo "The Spain ground truth is downloaded from INE, not distributed. Build it first with:" >&2
+    echo "    bash $ROOT/get_ground_truth/spa/get_spain_ground_truth.sh" >&2
+    exit 1
+fi
 OUTPUT_DIR="${OUTPUT_DIR:-$ROOT/output/$COUNTRY}"
 mkdir -p "$OUTPUT_DIR"
 OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
