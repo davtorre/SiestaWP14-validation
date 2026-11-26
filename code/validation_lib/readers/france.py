@@ -7,7 +7,7 @@ build_france_validation_datasets.py):
   coding            the parquet files use the recoded upload format (activity 0 = worker,
                     1 = no destination, 2 = student; household_type 9 = collective housing);
                     they are mapped back to the original coding (worker = 1, collective = 8)
-                    so the definitions below stay the partner's. Original-coding CSVs are read as is.
+                    so the definitions below stay the French author's. Original-coding CSVs are read as is.
   age, sex          sex 0 = male, 1 = female; single-year ages, top-coded at 100
   household size    persons per dwelling_id, sizes 1..5 and 6+, excluding collective housing
                     (not in the reference household counts either)

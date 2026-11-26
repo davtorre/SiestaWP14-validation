@@ -25,9 +25,9 @@ minutes), then builds in about 20 s. The two steps can also be run separately:
 
 `contact_matrices/` is not INE data and is not touched.
 
-The scripts port the partner's notebook `../spa_raw/download_preprocess_datasets_Spain.ipynb`
-(real columns only) followed by the Spain step of `code/prepare_ground_truth.py`. Checked on
-2026-11-26: the files they build match the ones in `ground_truth/spain/` built from the partner's
+The scripts port `../spa_raw/download_preprocess_datasets_Spain.ipynb`, the notebook of the Spanish
+synthetic population's author (real columns only), followed by the Spain step of `code/prepare_ground_truth.py`. Checked on
+2026-11-26: the files they build match the ones in `ground_truth/spain/` built from that author's
 2026-11-19 release.
 
 Licence: CC BY 4.0, [INE legal notice](https://www.ine.es/aviso_legal). Source: "Sitio web del

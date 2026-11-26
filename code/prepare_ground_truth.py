@@ -2,8 +2,8 @@
 """
 prepare_ground_truth.py — build ground_truth/{italy,france,spain}/ from the authoritative sources.
 
-Local-only: it reads raw_authorative/ (partner files that also carry synthetic columns, never
-uploaded) and writes real-only ground truth in one layout per country:
+Local-only: it reads raw_authorative/ (files from the synthetic populations' authors that also
+carry synthetic columns, never uploaded) and writes real-only ground truth in one layout per country:
 
     ground_truth/<country>/
         census/            age pyramid, household sizes, region counts, area map (real only)
@@ -14,10 +14,10 @@ uploaded) and writes real-only ground truth in one layout per country:
 Sources
 -------
     italy    the published Italy package, ita/ground_truth/ (copied as is; no restricted/ data)
-    france   raw_authorative/france/figures/ (partner's Nextcloud files; age and départements are the
+    france   raw_authorative/france/figures/ (the French author's Nextcloud files; age and départements are the
              metro-only versions agreed on 2026-10-08) + the France package's idf area, contact
              matrices and département shapes
-    spain    raw_authorative/spa/DATASETS_SPAIN/ (partner's 2026-11-19 release) + the Spain contact
+    spain    raw_authorative/spa/DATASETS_SPAIN/ (the Spanish author's 2026-11-19 release) + the Spain contact
              matrices and the province shapes built from INE's 2026 section shapefile
 
 Usage
@@ -91,11 +91,11 @@ def build_france(package_gt: str, out: str) -> None:
     log(f'France <- {src} + {package_gt}')
     census = os.path.join(out, 'census')
 
-    # Leading unnamed column is the pandas index of the partner's export
+    # Leading unnamed column is the pandas index of the French author's export
     age = pl.read_csv(os.path.join(src, 'figure_1_data_France.csv')).select('age', 'sex', 'count')
     write_csv(age.sort('age', 'sex'), os.path.join(census, 'fra_age_pyramid_real.csv'))
 
-    # Header is swapped in the partner's file: 'count' holds the size, 'sze' the count.
+    # Header is swapped in the French author's file: 'count' holds the size, 'sze' the count.
     # Its last class is labelled 6; it is 6 or more, as everywhere else ('6+').
     hh = pl.read_csv(os.path.join(src, 'figure_2_data_France.csv')).select(
         pl.col('count').alias('size'), pl.col('sze').alias('count')).sort('size')

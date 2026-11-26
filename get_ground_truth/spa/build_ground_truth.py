@@ -3,7 +3,7 @@
 build_ground_truth.py — build the INE part of ground_truth/spain/ from the files that
 download_ine.py fetched.
 
-Port of the partner's notebook get_ground_truth/spa_raw/download_preprocess_datasets_Spain.ipynb
+Port of the Spanish synthetic population author's notebook get_ground_truth/spa_raw/download_preprocess_datasets_Spain.ipynb
 (real columns only) followed by the Spain step of code/prepare_ground_truth.py.
 
     output (in OUTPUT_DIR)                    from                       content
@@ -338,7 +338,7 @@ def build_region_shape(sections: gpd.GeoDataFrame, regions: pl.DataFrame, out: s
 # ── 4. Origin-destination flows ───────────────────────────────────────────────
 def mobility_members(zf: zipfile.ZipFile) -> dict[datetime.date, str]:
     """{date: member} of the 'Tabla 1.3 ... Flujos Origen-Destino ..._DDMM.xlsx' files of MOBILITY_MONTHS.
-    A date found twice keeps its first file in the zip's order (as the partner's notebook)."""
+    A date found twice keeps its first file in the zip's order (as the author's notebook)."""
     members = {}
     for name in zf.namelist():
         n = norm(name.replace('\\', '/'))
