@@ -1,0 +1,11 @@
+raw_authorative/
+output/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+get_ground_truth/spa/downloads/
+# Spain ground truth built from INE data: not redistributed, run get_ground_truth/spa/get_spain_ground_truth.sh
+ground_truth/spain/census/
+ground_truth/spain/mobility/
+ground_truth/spain/geography/

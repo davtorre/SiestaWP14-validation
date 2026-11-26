@@ -1,0 +1,14 @@
+# Python >= 3.10. Versions are the ones the package was tested with (minimums).
+polars>=1.0
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+geopandas>=1.0
+shapely>=2.0
+pyogrio>=0.7
+pyarrow>=14.0
+tqdm>=4.66
+# Only for get_ground_truth/spa (download of the Spain ground truth from INE)
+requests>=2.31
+fastexcel>=0.11
