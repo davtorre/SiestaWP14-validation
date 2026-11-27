@@ -67,8 +67,7 @@ keep one copy.
    `code/validation_lib/countries.py`.
 
 Checked on 2026-11-25 against the earlier packages, on the same populations: every Italy and
-France figure is pixel-identical and every dataset and statistic identical, except the France OD
-flow, which now uses the flux ground truth of the French synthetic population's author (see below).
+France figure is pixel-identical and every dataset and statistic identical.
 
 ### Definitions per country
 
@@ -107,7 +106,7 @@ which downloads the INE files (~900 MB) and writes them into `ground_truth/spain
 | France | `census/` age pyramid (10 classes), département counts | INSEE base-ic-evol-struct-pop 2021, metropolitan France, aggregated by the French synthetic population's author | Licence Ouverte 2.0 |
 | | `census/fra_household_real.csv` | INSEE RP 2021, detailed table MEN4 ([`TD_MEN4_2021`](https://www.insee.fr/fr/statistiques/8205233)), `NB` summed by household size `NPERC` over **all** rows by the French synthetic population's author. | Licence Ouverte 2.0 (Etalab) |
 | | `census/fra_idf_area_real.geojson` | 915 Île-de-France communes / Paris arrondissements (how they were picked from the 1,288 is not recorded). Polygons: IGN CONTOURS-IRIS (the `iris.gpkg` of the French synthetic population's author) dissolved by commune. `population_real`: INSEE [`base-ic-evol-struct-pop-2021`](https://www.insee.fr/fr/statistiques/8268806) through `buildpool`, from the French author's preprocessing (age/sex split with truncation, about −0.2% vs `P21_POP`), summed by commune | Licence Ouverte 2.0 (INSEE, IGN) |
-| | `mobility/fra_flux_gt.parquet` | INSEE mobility data, filtered and imputed by the author's generator | Licence Ouverte 2.0 (INSEE) |
+| | `mobility/fra_flux_gt.parquet` | INSEE 2021 commuting flows: workers from [`base-flux-mobilite-domicile-lieu-travail-2021`](https://www.insee.fr/fr/statistiques/8201899) (`CODGEO` → `DCLT`, weighted by `NBFLUX_C21_ACTOCC15P`); pupils from [`RP2021_mobsco`](https://www.insee.fr/fr/statistiques/8205892) (corrected 2025-12-16; residence `ARM`/`COMMUNE` → `DCETUF`, weighted by `IPONDI`; `AGEREV10` 03–05 → Maternelle, 06 → Ecole, 11 → College, 15 → Lycee). Metropolitan origins, normalised per (origin, activity type): 1,354,993 routes. Flows below 200 commuters are orders of magnitude (INSEE) | Licence Ouverte 2.0 (INSEE) |
 | | `geography/fra_reg_shape.*` | `departements.geojson` from [gregoiredavid/france-geojson](https://github.com/gregoiredavid/france-geojson) (`code` renamed `REGION`): IGN Admin Express COG 2018 outlines, simplified with mapshaper; codes and names from the INSEE COG 2018 | Licence Ouverte (Etalab), as stated by the repository |
 | Spain | `census/spa_age_pyramid_real.csv` | INE table 68520 (Estadística Continua de Población), 1 Jan 2025, Spain minus Ceuta and Melilla | CC BY 4.0 |
 | | `census/spa_household_real.csv` | INE Encuesta Continua de Hogares 2020 microdata, unweighted sample households (only shares are comparable) | CC BY 4.0 |
