@@ -235,17 +235,21 @@ def load_references(reference_dir: str, logger):
 def load_mistry(reference_dir: str, logger) -> pl.DataFrame:
     """Mistry et al. household matrix (85x85, 1-year) + age distribution -> AGE_BREAK."""
     logger.info(f'Reading Mistry et al. (2021) matrix from {reference_dir}')
-    df_contacts_mistry_raw = pl.read_csv(_ref(reference_dir, f'{COUNTRY.mistry_stem}_Mistry.csv'), has_header=False)
-    df_pop_mistry_raw = pl.read_csv(_ref(reference_dir, f'{COUNTRY.mistry_stem}_Mistry_age_distribution.csv'), has_header=False)
-
+    # Headerless files: columns are named by position, not by polars' auto-generated names
+    # (column_1, ...), whose numbering is not the same in every polars version.
     age_range_mistry = list(range(0, 85))
+    df_contacts_mistry_raw = pl.read_csv(_ref(reference_dir, f'{COUNTRY.mistry_stem}_Mistry.csv'), has_header=False,
+                                         new_columns=[str(i) for i in age_range_mistry])
+    df_pop_mistry_raw = pl.read_csv(_ref(reference_dir, f'{COUNTRY.mistry_stem}_Mistry_age_distribution.csv'),
+                                    has_header=False, new_columns=['part_age', 'part_count'])
+    if df_contacts_mistry_raw.shape != (85, 85):
+        raise ValueError(f'Mistry matrix is {df_contacts_mistry_raw.shape}, expected (85, 85)')
+
     df_contacts_mistry = df_contacts_mistry_raw.with_columns(part_age=pl.Series(age_range_mistry))
-    rename_dict = {f'column_{i + 1}': str(i) for i in age_range_mistry}
-    df_contacts_mistry = df_contacts_mistry.rename(rename_dict)
     df_contacts_mistry = df_contacts_mistry.unpivot(
         index='part_age', variable_name='cnt_age', value_name='contact_rate'
     ).with_columns(cnt_age=pl.col('cnt_age').cast(pl.Int64))
-    df_pop_mistry = df_pop_mistry_raw.rename({'column_1': 'part_age', 'column_2': 'part_count'}).with_columns(
+    df_pop_mistry = df_pop_mistry_raw.with_columns(
         part_age=pl.col('part_age').cast(pl.Int16), part_count=pl.col('part_count').cast(pl.Int32))
     df_contacts_mistry = df_contacts_mistry.join(df_pop_mistry, on='part_age', validate='m:1')
 
