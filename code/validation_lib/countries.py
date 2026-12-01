@@ -52,7 +52,7 @@ COUNTRIES = {
         age_breaks=(0, 3, 6, 11, 18, 25, 40, 55, 65, 80),
         region_dtype=pl.Utf8, region_spec='departments (France)', region_shape='fra_reg_shape.shp',
         city_name='Paris (France)', area_crs=2154, area_key='census_tract_ID', city_ids_prefix='075', city_ids_width=6,   # Paris arrondissements 0751xx
-        prem_stem='france', mistry_stem='France', polymod=False,
+        prem_stem='france', mistry_stem='France', polymod=True,
     ),
     'spain': Country(
         key='spain', id='spa', name='Spain', aliases=('spa', 'es'),
