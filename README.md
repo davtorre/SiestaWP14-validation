@@ -1,7 +1,7 @@
 # SIESTA synthetic population validation
 
-Compares a SIESTA synthetic population (Italy, France or Spain) with its country's ground truth
-and produces the validation figures and statistics.
+Compares the synthetic population (Italy, France or Spain) with its country's ground truth
+and produces the validation figures and statistics as shown in [Synthetic populations for epidemic, demographic and mobility modeling](https://arxiv.org/pdf/2610.21784) (Torre et al. - 2026)
 
 ## Installation
 
